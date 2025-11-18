@@ -4,16 +4,25 @@
 
 import Anthropic from '@anthropic-ai/sdk';
 import type { LLMProvider, LLMProviderConfig, LLMMessage } from '../LLMProvider';
-import type { Tool, ToolCall } from '@za-warudo/shared';
+import type { Tool, ToolCall, ToolParameter } from '@za-warudo/shared';
 
 /**
  * Anthropic 提供商
  */
 export class AnthropicProvider implements LLMProvider {
   private client: Anthropic;
-  private config: Required<LLMProviderConfig>;
+  private config: {
+    apiKey: string;
+    model: string;
+    baseURL?: string;
+    temperature: number;
+    maxTokens: number;
+  };
 
   constructor(config: LLMProviderConfig) {
+    if (!config.apiKey) {
+      throw new Error('Anthropic API key is required');
+    }
     this.config = {
       apiKey: config.apiKey,
       model: config.model,
@@ -24,7 +33,7 @@ export class AnthropicProvider implements LLMProvider {
 
     this.client = new Anthropic({
       apiKey: this.config.apiKey,
-      baseURL: this.config.baseURL,
+      ...(this.config.baseURL && { baseURL: this.config.baseURL }),
     });
   }
 
@@ -32,7 +41,10 @@ export class AnthropicProvider implements LLMProvider {
     try {
       // Anthropic API 需要 system 消息单独处理
       const systemMessages: string[] = [];
-      const conversationMessages: Anthropic.MessageParam[] = [];
+      const conversationMessages: Array<{
+        role: 'user' | 'assistant';
+        content: string;
+      }> = [];
 
       for (const msg of messages) {
         if (msg.role === 'system') {
@@ -54,7 +66,7 @@ export class AnthropicProvider implements LLMProvider {
         input_schema: tool.parameters,
       }));
 
-      const response = await this.client.messages.create({
+      const response = await (this.client as any).messages.create({
         model: this.config.model,
         max_tokens: this.config.maxTokens,
         temperature: this.config.temperature,
@@ -71,7 +83,7 @@ export class AnthropicProvider implements LLMProvider {
           toolCalls.push({
             id: content.id,
             name: content.name,
-            arguments: content.input as Record<string, unknown>,
+            arguments: content.input as Record<string, ToolParameter>,
           });
         }
       }

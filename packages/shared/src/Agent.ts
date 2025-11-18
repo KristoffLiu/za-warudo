@@ -2,6 +2,8 @@
  * 智能体相关类型定义
  */
 
+import type { Action } from './Action';
+
 /**
  * 智能体唯一标识符
  */

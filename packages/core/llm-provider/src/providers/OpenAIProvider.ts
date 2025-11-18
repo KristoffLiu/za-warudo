@@ -11,9 +11,18 @@ import type { Tool, ToolCall } from '@za-warudo/shared';
  */
 export class OpenAIProvider implements LLMProvider {
   private client: OpenAI;
-  private config: Required<LLMProviderConfig>;
+  private config: {
+    apiKey: string;
+    model: string;
+    baseURL?: string;
+    temperature: number;
+    maxTokens: number;
+  };
 
   constructor(config: LLMProviderConfig) {
+    if (!config.apiKey) {
+      throw new Error('OpenAI API key is required');
+    }
     this.config = {
       apiKey: config.apiKey,
       model: config.model,
@@ -24,7 +33,7 @@ export class OpenAIProvider implements LLMProvider {
 
     this.client = new OpenAI({
       apiKey: this.config.apiKey,
-      baseURL: this.config.baseURL,
+      ...(this.config.baseURL && { baseURL: this.config.baseURL }),
     });
   }
 

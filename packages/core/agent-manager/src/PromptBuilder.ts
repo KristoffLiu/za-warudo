@@ -152,7 +152,7 @@ export class PromptBuilder {
   /**
    * 格式化智能体状态
    */
-  private formatAgentState(state: typeof environmentReport.selfState): string {
+  private formatAgentState(state: EnvironmentReport['selfState']): string {
     const parts: string[] = [];
     parts.push(`位置: (${state.position.x.toFixed(1)}, ${state.position.y.toFixed(1)})`);
     parts.push(`状态: ${state.status}`);

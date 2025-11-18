@@ -30,9 +30,9 @@ export interface SimulationEngineConfig {
  * 仿真环境引擎
  */
 export class SimulationEngine {
-  private worldState: WorldStateManager;
-  private sceneGenerator: SceneGenerator;
-  private actionExecutor: ActionExecutor;
+  private worldState!: WorldStateManager;
+  private sceneGenerator!: SceneGenerator;
+  private actionExecutor!: ActionExecutor;
   private ruleEngine: RuleEngine;
   private config: SimulationEngineConfig;
 
