@@ -114,7 +114,7 @@ export class TrajectoryGenerator {
           allMemoryReferences[agentId] = references;
 
           // 更新智能体当前行动
-          simulationEngine.getWorldState().updateAgent(agentId, {
+          simulationEngine.updateAgent(agentId, {
             currentAction: action,
           });
         } catch (error) {
@@ -234,4 +234,6 @@ export class TrajectoryGenerator {
     ];
   }
 }
+
+
 

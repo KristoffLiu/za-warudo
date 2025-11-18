@@ -66,6 +66,13 @@ export class SimulationEngine {
   }
 
   /**
+   * 更新智能体状态
+   */
+  updateAgent(agentId: string, updates: Partial<AgentState>): void {
+    this.worldState.updateAgent(agentId, updates);
+  }
+
+  /**
    * 执行一步仿真
    */
   async step(actions: Action[]): Promise<void> {

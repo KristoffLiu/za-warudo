@@ -86,3 +86,4 @@ export interface ToolRegistry {
   validateToolCall(call: ToolCall): boolean;
 }
 
+

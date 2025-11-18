@@ -46,3 +46,4 @@ export function AgentRenderer({ agents, worldState }: AgentRendererProps) {
   return <div ref={containerRef} className="agent-renderer" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none' }} />;
 }
 
+

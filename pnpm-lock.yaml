@@ -78,6 +78,15 @@ importers:
       '@za-warudo/core-agent-manager':
         specifier: workspace:*
         version: link:../../core/agent-manager
+      '@za-warudo/core-llm-provider':
+        specifier: workspace:*
+        version: link:../../core/llm-provider
+      '@za-warudo/core-memory-integration':
+        specifier: workspace:*
+        version: link:../../core/memory-integration
+      '@za-warudo/core-simulation-engine':
+        specifier: workspace:*
+        version: link:../../core/simulation-engine
       '@za-warudo/shared':
         specifier: workspace:*
         version: link:../../shared

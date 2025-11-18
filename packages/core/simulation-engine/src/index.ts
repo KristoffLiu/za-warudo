@@ -2,9 +2,11 @@
  * 仿真环境引擎入口
  */
 
-export * from './SimulationEngine';
-export * from './WorldState';
-export * from './SceneGenerator';
-export * from './ActionExecutor';
-export * from './RuleEngine';
+export * from './SimulationEngine.js';
+export * from './WorldState.js';
+export * from './SceneGenerator.js';
+export * from './ActionExecutor.js';
+export * from './RuleEngine.js';
+
+
 

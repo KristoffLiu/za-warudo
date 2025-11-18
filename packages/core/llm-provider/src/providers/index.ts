@@ -2,9 +2,9 @@
  * LLM 提供商工厂
  */
 
-import type { LLMProvider, LLMProviderConfig } from '../LLMProvider';
-import { OpenAIProvider } from './OpenAIProvider';
-import { AnthropicProvider } from './AnthropicProvider';
+import type { LLMProvider, LLMProviderConfig } from '../LLMProvider.js';
+import { OpenAIProvider } from './OpenAIProvider.js';
+import { AnthropicProvider } from './AnthropicProvider.js';
 
 export type ProviderType = 'openai' | 'anthropic';
 
@@ -25,6 +25,8 @@ export function createLLMProvider(
   }
 }
 
-export { OpenAIProvider } from './OpenAIProvider';
-export { AnthropicProvider } from './AnthropicProvider';
+export { OpenAIProvider } from './OpenAIProvider.js';
+export { AnthropicProvider } from './AnthropicProvider.js';
+
+
 

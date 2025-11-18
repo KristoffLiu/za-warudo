@@ -13,6 +13,9 @@
   "dependencies": {
     "@za-warudo/shared": "workspace:*",
     "@za-warudo/core-agent-manager": "workspace:*",
+    "@za-warudo/core-llm-provider": "workspace:*",
+    "@za-warudo/core-simulation-engine": "workspace:*",
+    "@za-warudo/core-memory-integration": "workspace:*",
     "express": "^4.18.2",
     "cors": "^2.8.5"
   },
@@ -24,4 +27,6 @@
     "tsx": "^4.7.0"
   }
 }
+
+
 

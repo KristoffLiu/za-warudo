@@ -1,6 +1,7 @@
 {
   "name": "@za-warudo/core-memory-integration",
   "version": "0.1.0",
+  "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -23,4 +24,6 @@
     "typescript": "^5.3.3"
   }
 }
+
+
 

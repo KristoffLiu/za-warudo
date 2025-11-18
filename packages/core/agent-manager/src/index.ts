@@ -2,9 +2,11 @@
  * 智能体管理层入口
  */
 
-export * from './AgentManager';
-export * from './PromptBuilder';
-export * from './PerceptionTransformer';
-export * from './ActionParser';
-export * from './TrajectoryRecorder';
+export { AgentManager, type AgentManagerConfig } from './AgentManager.js';
+export * from './PromptBuilder.js';
+export * from './PerceptionTransformer.js';
+export * from './ActionParser.js';
+export * from './TrajectoryRecorder.js';
+
+
 

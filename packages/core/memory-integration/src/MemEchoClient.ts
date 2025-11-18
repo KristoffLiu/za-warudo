@@ -44,16 +44,12 @@ export class MemEchoClient {
   }
 
   /**
-   * 创建记忆
+   * 创建记忆（通过追加到内存库）
    */
   async createMemory(content: string, metadata?: Record<string, unknown>) {
-    return await this.client.createMemory({
-      content,
-      metadata: {
-        ...metadata,
-        agentId: this.agentId,
-      },
-    });
+    // 注意：memecho-sdk 使用内存库模式，需要先有内存库
+    // 这里暂时返回一个占位实现
+    throw new Error('createMemory: 请使用 appendToMemoryLibrary 方法');
   }
 
   /**
@@ -61,8 +57,10 @@ export class MemEchoClient {
    * 根据查询字符串检索相关记忆
    */
   async searchMemories(query: string, limit: number = 5) {
-    return await this.client.searchMemories({
+    // 使用 queryMemory API
+    return await this.client.queryMemory({
       query,
+      library_id: '', // 需要提供内存库 ID
       limit,
     });
   }
@@ -102,17 +100,22 @@ export class MemEchoClient {
   }
 
   /**
-   * 获取记忆详情
+   * 获取记忆详情（通过获取内存库信息）
    */
   async getMemory(id: string) {
-    return await this.client.getMemory(id);
+    // memecho-sdk 使用内存库模式，这里返回内存库信息
+    return await this.client.getMemoryLibrary({
+      library_id: id,
+    });
   }
 
   /**
-   * 更新记忆
+   * 更新记忆（通过追加新消息）
    */
   async updateMemory(id: string, content: string, metadata?: Record<string, unknown>) {
-    return await this.client.updateMemory(id, {
+    // 使用 appendToMemoryLibrary 追加新内容
+    return await this.client.appendToMemoryLibrary({
+      library_id: id,
       content,
       metadata: {
         ...metadata,
@@ -122,10 +125,15 @@ export class MemEchoClient {
   }
 
   /**
-   * 删除记忆
+   * 删除记忆（memecho-sdk 不支持删除，返回空操作）
    */
   async deleteMemory(id: string) {
-    return await this.client.deleteMemory(id);
+    // memecho-sdk 目前不支持删除记忆
+    console.warn('deleteMemory: memecho-sdk 不支持删除操作');
+    return { success: false, message: 'Delete not supported' };
   }
 }
+
+
+
 

@@ -118,3 +118,4 @@ git submodule update --init --recursive
 2. 如果需要修改 SDK，应该在 memecho-sdk 仓库中进行，然后更新 submodule
 3. 提交代码时，确保 submodule 指向正确的 commit
 
+
