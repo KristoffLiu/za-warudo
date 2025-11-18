@@ -1,0 +1,24 @@
+{
+  "name": "za-warudo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MemEcho 多智能体演示平台",
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm -r --parallel dev",
+    "clean": "pnpm -r clean && rm -rf node_modules",
+    "lint": "pnpm -r lint",
+    "type-check": "pnpm -r type-check",
+    "setup:submodule": "node -e \"const { execSync } = require('child_process'); const os = require('os'); const path = require('path'); const scriptPath = path.join(__dirname, 'scripts', os.platform() === 'win32' ? 'setup-submodule.ps1' : 'setup-submodule.sh'); try { if (os.platform() === 'win32') { execSync('powershell -ExecutionPolicy Bypass -File ' + scriptPath, { stdio: 'inherit' }); } else { execSync('bash ' + scriptPath, { stdio: 'inherit' }); } } catch(e) { console.error('脚本执行失败，请手动运行:', scriptPath); process.exit(1); }\"",
+    "update:submodule": "git submodule update --remote vendor/memecho-sdk"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}
+

@@ -1,0 +1,69 @@
+{
+  "agentConfigs": [
+    {
+      "id": "Agent-A",
+      "roleProfile": {
+        "name": "探索者",
+        "background": "一个专注于探索和收集资源的智能体",
+        "personality": ["好奇", "谨慎", "合作"],
+        "abilities": {
+          "speed": 5,
+          "perception": 8,
+          "intelligence": 7
+        },
+        "relationships": {}
+      },
+      "initialState": {
+        "position": {
+          "x": 50,
+          "y": 50
+        },
+        "attributes": {
+          "health": 100,
+          "energy": 50
+        },
+        "inventory": {},
+        "status": "探索中"
+      },
+      "phaseGoal": "收集至少 5 个能量资源，同时避免与其他智能体冲突",
+      "behaviorConstraints": [
+        "不能移动到世界边界外",
+        "必须引用长期记忆来指导决策",
+        "优先考虑团队协作"
+      ]
+    },
+    {
+      "id": "Agent-B",
+      "roleProfile": {
+        "name": "收集者",
+        "background": "一个专注于高效收集资源的智能体",
+        "personality": ["高效", "专注", "独立"],
+        "abilities": {
+          "speed": 6,
+          "perception": 6,
+          "intelligence": 8
+        },
+        "relationships": {}
+      },
+      "initialState": {
+        "position": {
+          "x": 150,
+          "y": 150
+        },
+        "attributes": {
+          "health": 100,
+          "energy": 50
+        },
+        "inventory": {},
+        "status": "收集资源"
+      },
+      "phaseGoal": "最大化资源收集效率，利用长期记忆优化路径",
+      "behaviorConstraints": [
+        "不能移动到世界边界外",
+        "必须引用长期记忆来指导决策",
+        "优先考虑效率"
+      ]
+    }
+  ]
+}
+
