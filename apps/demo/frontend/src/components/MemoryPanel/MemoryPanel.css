@@ -1,0 +1,51 @@
+.memory-panel {
+  padding: 1rem;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.memory-panel-container {
+  padding: 1rem;
+}
+
+.memory-panel-container h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #e0e0e0;
+}
+
+.memory-content {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.memory-references {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.memory-reference {
+  padding: 0.5rem;
+  background-color: #2a2a2a;
+  border-radius: 4px;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.memory-type {
+  font-weight: 600;
+  color: #60a5fa;
+}
+
+.memory-id {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.no-memories {
+  color: #64748b;
+  text-align: center;
+  padding: 2rem;
+}
+
+

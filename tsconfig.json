@@ -17,8 +17,8 @@
     "incremental": true,
     "baseUrl": ".",
     "paths": {
-      "@za-warudo/shared": ["./packages/shared/src"],
-      "@za-warudo/core/*": ["./packages/core/*/src"]
+      "@za-warudo/shared": ["./lib/shared/src"],
+      "@za-warudo/core/*": ["./lib/core/*/src"]
     }
   },
   "exclude": ["node_modules", "dist", "build"]

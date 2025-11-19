@@ -1,0 +1,18 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "composite": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"],
+  "references": [
+    { "path": "../../shared" },
+    { "path": "../llm-provider" },
+    { "path": "../memory-integration" },
+    { "path": "../simulation-engine" }
+  ]
+}
+
+

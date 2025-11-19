@@ -1,6 +1,8 @@
 packages:
   - 'packages/*'
-  - 'packages/core/*'
-  - 'packages/demo/*'
+  - 'lib/*'
+  - 'lib/core/*'
+  - 'apps/*'
+  - 'apps/demo/*'
 
 

@@ -32,7 +32,7 @@ pnpm build
 本项目使用 git submodule 集成 MemEcho SDK：
 
 ```bash
-git submodule add https://github.com/KristoffLiu/memecho-sdk.git vendor/memecho-sdk
+git submodule add https://github.com/KristoffLiu/memecho-sdk.git packages/memecho-sdk
 ```
 
 ### 更新 Submodule
@@ -41,10 +41,10 @@ git submodule add https://github.com/KristoffLiu/memecho-sdk.git vendor/memecho-
 
 ```bash
 # 更新到最新版本
-git submodule update --remote vendor/memecho-sdk
+git submodule update --remote packages/memecho-sdk
 
 # 提交 submodule 更新
-git add vendor/memecho-sdk
+git add packages/memecho-sdk
 git commit -m "chore: update memecho-sdk submodule"
 ```
 
@@ -69,7 +69,7 @@ git submodule update --init --recursive
 pnpm dev
 
 # 启动特定包
-cd packages/demo/frontend
+cd apps/demo/frontend
 pnpm dev
 ```
 
@@ -91,7 +91,7 @@ pnpm lint
 
 ## 注意事项
 
-- **不要直接修改 `vendor/memecho-sdk` 中的代码**，这些更改会在 submodule 更新时丢失
+- **不要直接修改 `packages/memecho-sdk` 中的代码**，这些更改会在 submodule 更新时丢失
 - 如果需要修改 SDK，应该在 [memecho-sdk 仓库](https://github.com/KristoffLiu/memecho-sdk) 中进行
 - 提交前确保 submodule 指向正确的 commit
 

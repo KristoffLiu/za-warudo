@@ -55,7 +55,7 @@ pnpm build
 pnpm update:submodule
 
 # 方法 2: 手动执行
-git submodule update --remote vendor/memecho-sdk
+git submodule update --remote packages/memecho-sdk
 
 # 然后重新安装依赖
 pnpm install
@@ -68,7 +68,7 @@ pnpm install
 pnpm dev
 
 # 启动特定包
-cd packages/demo/frontend
+cd apps/demo/frontend
 pnpm dev
 ```
 
@@ -76,7 +76,7 @@ pnpm dev
 
 ### Submodule 为空或未初始化
 
-如果 `vendor/memecho-sdk` 目录为空，说明 submodule 未正确初始化：
+如果 `packages/memecho-sdk` 目录为空，说明 submodule 未正确初始化：
 
 ```bash
 git submodule update --init --recursive
@@ -87,7 +87,7 @@ git submodule update --init --recursive
 更新 submodule 后，需要重新安装依赖：
 
 ```bash
-git submodule update --remote vendor/memecho-sdk
+git submodule update --remote packages/memecho-sdk
 pnpm install
 ```
 
@@ -107,14 +107,14 @@ git submodule update --init --recursive
 
 ## 项目结构说明
 
-- `vendor/memecho-sdk/`: MemEcho SDK (git submodule)
+- `packages/memecho-sdk/`: MemEcho SDK (git submodule)
   - `packages/typescript/`: TypeScript SDK 源码
-- `packages/core/memory-integration/`: 封装 memecho SDK 的集成层
-  - 依赖指向 `vendor/memecho-sdk/packages/typescript`
+- `lib/core/memory-integration/`: 封装 memecho SDK 的集成层
+  - 依赖指向 `packages/memecho-sdk/packages/typescript`
 
 ## 注意事项
 
-1. **不要直接修改 `vendor/memecho-sdk` 中的代码**，这些更改会在 submodule 更新时丢失
+1. **不要直接修改 `packages/memecho-sdk` 中的代码**，这些更改会在 submodule 更新时丢失
 2. 如果需要修改 SDK，应该在 memecho-sdk 仓库中进行，然后更新 submodule
 3. 提交代码时，确保 submodule 指向正确的 commit
 

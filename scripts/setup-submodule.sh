@@ -16,7 +16,7 @@ if [ ! -d ".git" ]; then
     echo "✅ Git 仓库已初始化"
 fi
 
-SUBMODULE_PATH="vendor/memecho-sdk"
+SUBMODULE_PATH="packages/memecho-sdk"
 SUBMODULE_URL="https://github.com/KristoffLiu/memecho-sdk.git"
 
 # 检查 submodule 目录是否存在且不为空
