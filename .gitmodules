@@ -1,4 +1,4 @@
-[submodule "packages/memecho-sdk"]
+[submodule "vendor/memecho-sdk"]
 	path = packages/memecho-sdk
 	url = https://github.com/KristoffLiu/memecho-sdk.git
 

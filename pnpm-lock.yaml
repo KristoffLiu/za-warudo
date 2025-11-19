@@ -15,23 +15,81 @@ importers:
         specifier: ^5.3.3
         version: 5.9.3
 
-  apps/demo/backend:
+  packages/core/agent-manager:
+    dependencies:
+      '@za-warudo/core-llm-provider':
+        specifier: workspace:*
+        version: link:../llm-provider
+      '@za-warudo/core-memory-integration':
+        specifier: workspace:*
+        version: link:../memory-integration
+      '@za-warudo/core-simulation-engine':
+        specifier: workspace:*
+        version: link:../simulation-engine
+      '@za-warudo/shared':
+        specifier: workspace:*
+        version: link:../../shared
+    devDependencies:
+      typescript:
+        specifier: ^5.3.3
+        version: 5.9.3
+
+  packages/core/llm-provider:
+    dependencies:
+      '@anthropic-ai/sdk':
+        specifier: ^0.9.1
+        version: 0.9.1
+      '@za-warudo/shared':
+        specifier: workspace:*
+        version: link:../../shared
+      openai:
+        specifier: ^4.20.0
+        version: 4.104.0
+    devDependencies:
+      typescript:
+        specifier: ^5.3.3
+        version: 5.9.3
+
+  packages/core/memory-integration:
+    dependencies:
+      '@za-warudo/shared':
+        specifier: workspace:*
+        version: link:../../shared
+      memecho-sdk:
+        specifier: file:../../../vendor/memecho-sdk/packages/typescript
+        version: file:vendor/memecho-sdk/packages/typescript(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+    devDependencies:
+      typescript:
+        specifier: ^5.3.3
+        version: 5.9.3
+
+  packages/core/simulation-engine:
+    dependencies:
+      '@za-warudo/shared':
+        specifier: workspace:*
+        version: link:../../shared
+    devDependencies:
+      typescript:
+        specifier: ^5.3.3
+        version: 5.9.3
+
+  packages/demo/backend:
     dependencies:
       '@za-warudo/core-agent-manager':
         specifier: workspace:*
-        version: link:../../../lib/core/agent-manager
+        version: link:../../core/agent-manager
       '@za-warudo/core-llm-provider':
         specifier: workspace:*
-        version: link:../../../lib/core/llm-provider
+        version: link:../../core/llm-provider
       '@za-warudo/core-memory-integration':
         specifier: workspace:*
-        version: link:../../../lib/core/memory-integration
+        version: link:../../core/memory-integration
       '@za-warudo/core-simulation-engine':
         specifier: workspace:*
-        version: link:../../../lib/core/simulation-engine
+        version: link:../../core/simulation-engine
       '@za-warudo/shared':
         specifier: workspace:*
-        version: link:../../../packages/shared
+        version: link:../../shared
       cors:
         specifier: ^2.8.5
         version: 2.8.5
@@ -55,14 +113,14 @@ importers:
         specifier: ^5.3.3
         version: 5.9.3
 
-  apps/demo/frontend:
+  packages/demo/frontend:
     dependencies:
       '@tanstack/react-query':
         specifier: ^5.12.2
         version: 5.90.10(react@18.3.1)
       '@za-warudo/shared':
         specifier: workspace:*
-        version: link:../../../packages/shared
+        version: link:../../shared
       react:
         specifier: ^18.2.0
         version: 18.3.1
@@ -103,70 +161,6 @@ importers:
       vite:
         specifier: ^5.0.8
         version: 5.4.21(@types/node@20.19.25)
-
-  lib/core/agent-manager:
-    dependencies:
-      '@za-warudo/core-llm-provider':
-        specifier: workspace:*
-        version: link:../llm-provider
-      '@za-warudo/core-memory-integration':
-        specifier: workspace:*
-        version: link:../memory-integration
-      '@za-warudo/core-simulation-engine':
-        specifier: workspace:*
-        version: link:../simulation-engine
-      '@za-warudo/shared':
-        specifier: workspace:*
-        version: link:../../../packages/shared
-    devDependencies:
-      typescript:
-        specifier: ^5.3.3
-        version: 5.9.3
-
-  lib/core/llm-provider:
-    dependencies:
-      '@anthropic-ai/sdk':
-        specifier: ^0.9.1
-        version: 0.9.1
-      '@za-warudo/shared':
-        specifier: workspace:*
-        version: link:../../../packages/shared
-      openai:
-        specifier: ^4.20.0
-        version: 4.104.0
-    devDependencies:
-      typescript:
-        specifier: ^5.3.3
-        version: 5.9.3
-
-  lib/core/memory-integration:
-    dependencies:
-      '@za-warudo/shared':
-        specifier: workspace:*
-        version: link:../../../packages/shared
-      memecho-sdk:
-        specifier: file:../../../packages/memecho-sdk/packages/typescript
-        version: file:packages/memecho-sdk/packages/typescript(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-    devDependencies:
-      typescript:
-        specifier: ^5.3.3
-        version: 5.9.3
-
-  lib/core/simulation-engine:
-    dependencies:
-      '@za-warudo/shared':
-        specifier: workspace:*
-        version: link:../../../packages/shared
-    devDependencies:
-      typescript:
-        specifier: ^5.3.3
-        version: 5.9.3
-
-  lib/shared:
-    devDependencies:
-      typescript:
-        specifier: ^5.3.3
-        version: 5.9.3
 
   packages/shared:
     devDependencies:
@@ -1434,8 +1428,8 @@ packages:
     resolution: {integrity: sha512-dq+qelQ9akHpcOl/gUVRTxVIOkAJ1wR3QAvb4RsVjS8oVoFjDGTc679wJYmUmknUF5HwMLOgb5O+a3KxfWapPQ==}
     engines: {node: '>= 0.6'}
 
-  memecho-sdk@file:packages/memecho-sdk/packages/typescript:
-    resolution: {directory: packages/memecho-sdk/packages/typescript, type: directory}
+  memecho-sdk@file:vendor/memecho-sdk/packages/typescript:
+    resolution: {directory: vendor/memecho-sdk/packages/typescript, type: directory}
     peerDependencies:
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
@@ -3123,7 +3117,7 @@ snapshots:
 
   media-typer@0.3.0: {}
 
-  memecho-sdk@file:packages/memecho-sdk/packages/typescript(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+  memecho-sdk@file:vendor/memecho-sdk/packages/typescript(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
     dependencies:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
