@@ -14,7 +14,7 @@ if (-not (Test-Path ".git")) {
     Write-Host "Git repository initialized" -ForegroundColor Green
 }
 
-$submodulePath = "vendor/memecho-sdk"
+$submodulePath = "packages/memecho-sdk"
 $submoduleUrl = "https://github.com/KristoffLiu/memecho-sdk.git"
 
 # Check if submodule directory exists and is not empty

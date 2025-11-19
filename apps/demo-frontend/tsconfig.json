@@ -18,11 +18,11 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"],
-      "@za-warudo/shared": ["../../shared/src"]
+      "@za-warudo/shared": ["../../lib/shared/src"]
     }
   },
   "include": ["src"],
-  "references": [{ "path": "../../shared" }]
+  "references": [{ "path": "../../lib/shared" }]
 }
 
 

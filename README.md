@@ -6,18 +6,18 @@
 
 ```
 za-warudo/
-├── packages/
-│   ├── core/                    # 核心模块（可复用）
+├── packages/                    # 第三方依赖（git submodule）
+│   └── memecho-sdk/            # MemEcho SDK
+├── lib/                         # 自己的核心库（可发布到 npm）
+│   ├── core/                    # 核心模块
 │   │   ├── agent-manager/      # 智能体管理层
 │   │   ├── llm-provider/       # LLM 提供商抽象层
 │   │   ├── memory-integration/ # memecho 集成
 │   │   └── simulation-engine/  # 仿真环境引擎
-│   ├── demo/                    # 演示应用
-│   │   ├── frontend/           # React + TypeScript 前端
-│   │   └── backend/            # Node.js + TypeScript 后端
 │   └── shared/                 # 共享类型定义
-├── vendor/
-│   └── memecho-sdk/            # MemEcho SDK (git submodule)
+├── apps/                        # 自己的应用（不发布）
+│   ├── demo-frontend/          # React + TypeScript 前端
+│   └── demo-backend/           # Node.js + TypeScript 后端
 ├── examples/                    # 示例场景配置
 └── docs/                       # 文档
 ```
@@ -56,7 +56,7 @@ pnpm install
 
 ```bash
 # 更新 submodule 到最新版本
-git submodule update --remote vendor/memecho-sdk
+git submodule update --remote packages/memecho-sdk
 
 # 重新安装依赖
 pnpm install

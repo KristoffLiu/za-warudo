@@ -10,7 +10,7 @@
     "lint": "pnpm -r lint",
     "type-check": "pnpm -r type-check",
     "setup:submodule": "node -e \"const { execSync } = require('child_process'); const os = require('os'); const path = require('path'); const scriptPath = path.join(__dirname, 'scripts', os.platform() === 'win32' ? 'setup-submodule.ps1' : 'setup-submodule.sh'); try { if (os.platform() === 'win32') { execSync('powershell -ExecutionPolicy Bypass -File ' + scriptPath, { stdio: 'inherit' }); } else { execSync('bash ' + scriptPath, { stdio: 'inherit' }); } } catch(e) { console.error('脚本执行失败，请手动运行:', scriptPath); process.exit(1); }\"",
-    "update:submodule": "git submodule update --remote vendor/memecho-sdk"
+    "update:submodule": "git submodule update --remote packages/memecho-sdk"
   },
   "devDependencies": {
     "@types/node": "^20.10.0",

@@ -1,6 +1,8 @@
 packages:
-  - 'packages/*'
-  - 'packages/core/*'
-  - 'packages/demo/*'
+  - 'packages/*'          # 第三方依赖（git submodule）
+  - 'packages/*/packages/*'  # 第三方依赖的子包（如 memecho-sdk/packages/typescript）
+  - 'lib/*'               # 自己的核心库（可发布）
+  - 'lib/core/*'          # 核心库子模块
+  - 'apps/*'              # 应用（不发布）
 
 

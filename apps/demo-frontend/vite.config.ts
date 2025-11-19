@@ -7,7 +7,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
-      '@za-warudo/shared': path.resolve(__dirname, '../../shared/src'),
+      '@za-warudo/shared': path.resolve(__dirname, '../../lib/shared/src'),
     },
   },
   server: {

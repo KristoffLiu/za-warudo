@@ -69,15 +69,26 @@ export class MemoryRetriever {
       );
 
       // 转换为 LongTermMemory 格式
-      return results.data.map((memory: any, index: number) => ({
-        type: 'LTM' as const,
-        id: `ltm-${memory.id}-${Date.now()}-${index}`,
-        memechoId: memory.id,
-        content: memory.content,
-        relevanceScore: memory.relevanceScore || memory.score || 0,
-        originalTimestamp: memory.createdAt || memory.timestamp,
-        metadata: memory.metadata || {},
-      }));
+      // QueryResult 返回的是 readyMessages 数组，每个元素是 OutboundMessage
+      return results.readyMessages.map((message: any, index: number) => {
+        // OutboundMessage 的 content 是 Content[] 数组，需要提取文本内容
+        const textContent = message.content
+          ?.map((c: any) => (typeof c === 'string' ? c : c.text || c.content || ''))
+          .join(' ') || '';
+        
+        return {
+          type: 'LTM' as const,
+          id: `ltm-${message.id}-${Date.now()}-${index}`,
+          memechoId: message.id,
+          content: textContent,
+          relevanceScore: 0, // QueryResult 不包含相关性分数
+          originalTimestamp: Date.now(), // 使用当前时间戳
+          metadata: {
+            role: message.role,
+            messageId: results.messageId,
+          },
+        };
+      });
     } catch (error) {
       console.error('Failed to retrieve long-term memories:', error);
       // 返回空数组，不中断流程
@@ -97,15 +108,26 @@ export class MemoryRetriever {
     try {
       const results = await this.client.searchMemories(query, retrieveLimit);
 
-      return results.data.map((memory: any, index: number) => ({
-        type: 'LTM' as const,
-        id: `ltm-${memory.id}-${Date.now()}-${index}`,
-        memechoId: memory.id,
-        content: memory.content,
-        relevanceScore: memory.relevanceScore || memory.score || 0,
-        originalTimestamp: memory.createdAt || memory.timestamp,
-        metadata: memory.metadata || {},
-      }));
+      // QueryResult 返回的是 readyMessages 数组，每个元素是 OutboundMessage
+      return results.readyMessages.map((message: any, index: number) => {
+        // OutboundMessage 的 content 是 Content[] 数组，需要提取文本内容
+        const textContent = message.content
+          ?.map((c: any) => (typeof c === 'string' ? c : c.text || c.content || ''))
+          .join(' ') || '';
+        
+        return {
+          type: 'LTM' as const,
+          id: `ltm-${message.id}-${Date.now()}-${index}`,
+          memechoId: message.id,
+          content: textContent,
+          relevanceScore: 0, // QueryResult 不包含相关性分数
+          originalTimestamp: Date.now(), // 使用当前时间戳
+          metadata: {
+            role: message.role,
+            messageId: results.messageId,
+          },
+        };
+      });
     } catch (error) {
       console.error('Failed to retrieve memories by query:', error);
       return [];

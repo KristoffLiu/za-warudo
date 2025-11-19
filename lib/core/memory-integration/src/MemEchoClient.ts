@@ -1,12 +1,12 @@
 /**
  * MemEcho SDK 客户端封装
  * 
- * 注意：此模块依赖 git submodule vendor/memecho-sdk
+ * 注意：此模块依赖 git submodule packages/memecho-sdk
  * 在使用前需要：
  * 1. 初始化 submodule: git submodule update --init --recursive
  * 2. 安装依赖: pnpm install
  * 
- * SDK 路径: vendor/memecho-sdk/packages/typescript
+ * SDK 路径: packages/memecho-sdk/packages/typescript
  */
 
 // 从 git submodule 导入 memecho SDK
